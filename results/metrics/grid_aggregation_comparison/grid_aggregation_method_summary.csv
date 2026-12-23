@@ -1,0 +1,4 @@
+method,fault_recordings,recordings_with_exceedance,mean_percentage_bins_above_threshold,median_percentage_bins_above_threshold,mean_longest_run
+maximum,14,14,61.686284725748,56.01738539238539,357.2857142857143
+median,14,13,19.318429283539352,17.61950904392765,31.357142857142858
+percentile_75,14,14,39.403546163450805,43.05071059431525,169.57142857142858
