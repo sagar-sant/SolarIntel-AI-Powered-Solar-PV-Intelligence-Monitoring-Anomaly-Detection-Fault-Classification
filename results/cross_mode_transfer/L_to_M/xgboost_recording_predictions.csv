@@ -1,0 +1,9 @@
+experiment,model,source_file,actual_scenario,predicted_scenario,correct
+L_to_M,XGBoost,F0M.csv,F0,F4,False
+L_to_M,XGBoost,F1M.csv,F1,F4,False
+L_to_M,XGBoost,F2M.csv,F2,F4,False
+L_to_M,XGBoost,F3M.csv,F3,F4,False
+L_to_M,XGBoost,F4M.csv,F4,F4,True
+L_to_M,XGBoost,F5M.csv,F5,F4,False
+L_to_M,XGBoost,F6M.csv,F6,F4,False
+L_to_M,XGBoost,F7M.csv,F7,F4,False

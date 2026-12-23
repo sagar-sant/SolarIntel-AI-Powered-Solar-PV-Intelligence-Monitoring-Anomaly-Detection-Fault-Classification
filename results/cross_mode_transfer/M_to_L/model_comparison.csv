@@ -1,0 +1,4 @@
+experiment,model,window_accuracy,window_balanced_accuracy,window_macro_f1,recording_accuracy
+M_to_L,Random Forest,0.1974169741697417,0.1875,0.1088705661533747,0.125
+M_to_L,XGBoost,0.26383763837638374,0.25,0.15201707323349287,0.25
+M_to_L,SVM,0.19649446494464945,0.18699570589587158,0.0993405643177824,0.25
