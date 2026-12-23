@@ -1,0 +1,9 @@
+experiment,model,source_file,actual_scenario,predicted_scenario,correct
+L_to_M,SVM,F0M.csv,F0,F5,False
+L_to_M,SVM,F1M.csv,F1,F3,False
+L_to_M,SVM,F2M.csv,F2,F5,False
+L_to_M,SVM,F3M.csv,F3,F5,False
+L_to_M,SVM,F4M.csv,F4,F0,False
+L_to_M,SVM,F5M.csv,F5,F5,True
+L_to_M,SVM,F6M.csv,F6,F5,False
+L_to_M,SVM,F7M.csv,F7,F5,False
