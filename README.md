@@ -1,335 +1,589 @@
-# SolarIntel: AI-Based Monitoring, Fault Detection and Localization of Renewable Energy Systems
 
-SolarIntel is a research-oriented platform for data-driven monitoring and analysis of photovoltaic (PV) systems. It combines signal processing, machine-learning experiments, temporal anomaly detection, a FastAPI backend, and a React-based web interface to support the investigation of abnormal operating behaviour in renewable-energy systems.
+# SolarIntel-AI
 
-The project uses the GPVS-Faults dataset to explore two related but distinct tasks:
+### AI-Powered Solar PV Intelligence, Monitoring, Anomaly Detection, Fault Classification & Subsystem-Level Localization
 
-1. **Recording-scenario recognition:** evaluating whether window-level electrical features can distinguish the eight recording scenarios.
-2. **Within-recording temporal monitoring:** identifying persistent deviations from a calibrated baseline in an individual recording and examining the affected electrical subsystem.
+SolarIntel-AI is an AI-powered, research-oriented software platform developed for intelligent monitoring and analysis of Solar Photovoltaic (PV) systems. It integrates electrical signal processing, machine-learning-based scenario classification, temporal statistical anomaly detection, subsystem-level analysis, and interactive web-based visualization to investigate abnormal operating behaviour in photovoltaic systems.
 
-These tasks are evaluated separately. Scenario classification results should not be interpreted as validation of the temporal detector, and detected temporal events should not be treated as confirmed fault-onset ground truth.
+The platform combines a Python-based research and analysis environment with a FastAPI backend and a React-based frontend. It is designed to support data-driven investigation of PV operating conditions, electrical signal deviations, potential fault scenarios, and subsystem-related abnormalities.
 
----
+The project uses the **GPVS-Faults dataset** to investigate two distinct but complementary research tasks:
 
-## Table of contents
+1. **Recording-Scenario Classification:** Evaluating whether window-level electrical features can distinguish between eight PV recording scenarios using supervised machine-learning models.
+2. **Temporal Anomaly Detection and Subsystem-Level Analysis:** Identifying persistent deviations from calibrated electrical baselines within individual recordings and examining the affected electrical subsystems.
 
-- [Project overview](#project-overview)
-- [Objectives](#objectives)
-- [Main capabilities](#main-capabilities)
-- [System architecture](#system-architecture)
-- [Technology stack](#technology-stack)
-- [Dataset](#dataset)
-- [Research methodology](#research-methodology)
-- [Experimental results](#experimental-results)
-- [Application interface](#application-interface)
-- [Repository structure](#repository-structure)
-- [Requirements](#requirements)
-- [Installation and setup](#installation-and-setup)
-- [Running the application](#running-the-application)
-  - [1. Start the backend](#1-start-the-backend)
-  - [2. Start the frontend](#2-start-the-frontend)
-  - [3. Open the application](#3-open-the-application)
-  - [4. Run the Streamlit dashboard](#4-run-the-streamlit-dashboard)
-- [Running tests](#running-tests)
-- [Reproducing the scenario-classification experiment](#reproducing-the-scenario-classification-experiment)
-- [Runtime data and research result files](#runtime-data-and-research-result-files)
-- [Limitations and future work](#limitations-and-future-work)
-- [Dataset attribution](#dataset-attribution)
+These research tasks are evaluated independently. Scenario-classification performance does not validate the temporal anomaly detector, and detected temporal events should not be treated as independently confirmed fault-onset ground truth.
 
 ---
 
-## Project overview
+## Table of Contents
 
-Renewable-energy systems produce multivariate electrical measurements and operational time-series data. Changes in these signals can provide useful evidence of abnormal operating conditions. However, reliable monitoring requires careful signal preprocessing, suitable feature representations, validation that respects the structure of the recordings, and clear separation between experimental detection and verified fault labels.
+1. [Project Overview](#1-project-overview)
+2. [Research Objectives](#2-research-objectives)
+3. [Key Capabilities](#3-key-capabilities)
+4. [System Architecture](#4-system-architecture)
+5. [Technology Stack](#5-technology-stack)
+6. [Dataset Description](#6-dataset-description)
+7. [Research Methodology](#7-research-methodology)
+8. [Experimental Results](#8-experimental-results)
+9. [Application Interface](#9-application-interface)
+10. [Repository Structure](#10-repository-structure)
+11. [System Requirements](#11-system-requirements)
+12. [Installation and Setup](#12-installation-and-setup)
+13. [Running the Application](#13-running-the-application)
+14. [Running Tests](#14-running-tests)
+15. [Reproducing the Scenario-Classification Experiment](#15-reproducing-the-scenario-classification-experiment)
+16. [Research Outputs and Runtime Data](#16-research-outputs-and-runtime-data)
+17. [Limitations and Future Work](#17-limitations-and-future-work)
+18. [Dataset Attribution](#18-dataset-attribution)
 
-SolarIntel provides a software environment for exploring these aspects using PV recordings. The research workflow includes data inspection, window-based feature preparation, supervised scenario-classification baselines, and a separate temporal monitoring workflow. The application exposes selected analysis capabilities through a web interface and backend API.
+---
 
-## Objectives
+## 1. Project Overview
+
+Solar photovoltaic systems generate multivariate electrical measurements and operational time-series data that can provide valuable information about system performance and abnormal operating conditions.
+
+Changes in electrical characteristics, including photovoltaic voltage and current, DC-link behaviour, and grid-side measurements, can indicate deviations from expected operating behaviour. Analysing these signals requires appropriate preprocessing, feature extraction, statistical monitoring, machine-learning techniques, and validation strategies.
+
+SolarIntel-AI provides a software environment for investigating these challenges through data-driven analysis of PV system recordings.
+
+The platform incorporates:
+
+- Electrical time-series data inspection and preprocessing.
+- Window-based statistical feature extraction.
+- Supervised machine-learning experiments for recording-scenario classification.
+- Recording-wise model evaluation and performance assessment.
+- Temporal statistical monitoring for persistent electrical deviations.
+- PV-side, DC-link and grid-side subsystem-oriented analysis.
+- Backend API services for dataset operations and analysis.
+- An interactive web interface for accessing available platform functionality and research information.
+
+The platform is developed as a research prototype. Its purpose is to support experimentation, analysis and evaluation rather than provide certified industrial protection, autonomous control or production-grade PV fault diagnosis.
+
+## 2. Research Objectives
 
 The project focuses on the following objectives:
 
-- Inspect and preprocess multivariate PV recordings, including their signal quality, timestamps, and scenario metadata.
-- Construct a consistent window-level feature dataset from electrical measurements.
-- Benchmark supervised machine-learning baselines for recording-scenario recognition using recording-wise validation.
-- Develop and execute a temporal statistical monitoring workflow for persistent within-recording deviations.
-- Present selected dataset and analysis information through a web-based application.
-- Report experimental findings and limitations transparently, including cases where the evaluated models do not provide reliable discrimination.
+**O1 – Electrical Data Acquisition and Preprocessing**
 
-## Main capabilities
+Inspect and preprocess multivariate photovoltaic recordings, assess signal quality and timestamp characteristics, and prepare consistent window-level numerical features for subsequent analysis.
 
-- **Dataset handling:** backend endpoints for dataset-related operations and signal access.
-- **Anomaly analysis:** API support for the implemented anomaly-analysis workflow.
-- **Temporal anomaly analysis:** API support for the within-recording temporal monitoring workflow.
-- **Research results:** API endpoints that expose selected saved model-evaluation and temporal-validation results.
-- **Web interface:** React and TypeScript frontend for interacting with the platform.
-- **Research dashboard:** Streamlit application for supplementary analysis and visualization.
-- **Offline experiments:** Python scripts for feature-based scenario classification and related research comparisons.
+**O2 – Machine-Learning-Based Scenario Classification**
 
-The application is a research prototype. It should not be considered a certified PV protection, control, or industrial monitoring system.
+Establish supervised learning baselines for identifying recording scenarios using electrical signal features and evaluate model generalization through recording-wise validation.
 
-## System architecture
+**O3 – Temporal Statistical Anomaly Monitoring**
+
+Develop and execute a temporal monitoring workflow to identify persistent deviations from calibrated baseline electrical behaviour within individual recordings.
+
+**O4 – Subsystem-Level Analysis**
+
+Investigate detected electrical deviations in relation to PV-side, DC-link and grid-side subsystems.
+
+**O5 – Interactive Application Development**
+
+Develop an integrated software platform using FastAPI and React to expose selected dataset operations, analysis functionality and research information through a web interface.
+
+**O6 – Experimental Evaluation**
+
+Assess the implemented approaches using appropriate evaluation procedures and transparently report experimental findings, limitations and opportunities for improvement.
+
+## 3. Key Capabilities
+
+### 3.1 Electrical Signal Processing
+
+- Inspection of multivariate PV electrical recordings.
+- Processing of electrical time-series measurements.
+- Window-based segmentation and statistical feature extraction.
+- Analysis of electrical signal characteristics and operating behaviour.
+
+### 3.2 Machine Learning and Scenario Classification
+
+- Supervised classification using Random Forest, XGBoost and Support Vector Machine (SVM).
+- Evaluation using Leave-One-Recording-Out validation.
+- Assessment through accuracy, balanced accuracy, macro-F1 and recording-level accuracy.
+- Comparative analysis of model performance.
+
+### 3.3 Temporal Anomaly Detection
+
+- Statistical monitoring of electrical signals within individual recordings.
+- Identification of persistent deviations from calibrated baseline behaviour.
+- Analysis of detected temporal events.
+- Investigation of abnormal behaviour across relevant electrical subsystems.
+
+### 3.4 Subsystem-Oriented Analysis
+
+The research workflow considers three principal electrical subsystems:
+
+- **PV Side:** Analysis of photovoltaic-side electrical behaviour.
+- **DC Link:** Analysis of DC-link electrical characteristics.
+- **Grid Side:** Analysis of grid-side electrical behaviour.
+
+Subsystem-oriented analysis supports investigation of where abnormal electrical behaviour is observed. It should not be interpreted as proof of a confirmed physical fault location without independent validation.
+
+### 3.5 Backend API and Web Application
+
+- FastAPI-based backend services.
+- REST API endpoints for health checks, dataset operations, anomaly analysis and temporal anomaly analysis.
+- Research-result endpoints for exposing selected saved experimental outputs.
+- React and TypeScript frontend.
+- Local development configuration and backend connectivity monitoring.
+
+### 3.6 Research and Experimental Evaluation
+
+- Scenario-classification experiments using the processed feature dataset.
+- Model comparison and saved evaluation outputs.
+- Temporal monitoring result summaries.
+- Transparent reporting of unsuccessful, weak or inconclusive experimental findings.
+
+## 4. System Architecture
+
+SolarIntel-AI follows a modular architecture that separates research workflows, backend services and the frontend application.
 
 ```text
-                 Research dataset and saved results
-                              |
-                              v
-                 Python research and ML workflows
-                              |
-                  +-----------+-----------+
-                  |                       |
-                  v                       v
-          Feature/model results     Temporal analysis
-                  |                       |
-                  +-----------+-----------+
-                              |
-                              v
-                       FastAPI backend
-                     (REST API, /api/v1)
-                              |
-                              v
-                    React + TypeScript UI
-                       (Vite dev server)
-
-             Streamlit dashboard (separate entry point)
+                 GPVS-Faults Dataset
+                          |
+                          v
+             Electrical Data Processing
+                          |
+                          v
+             Window-Based Feature Dataset
+                          |
+                 +--------+--------+
+                 |                 |
+                 v                 v
+          Machine Learning    Temporal Statistical
+          Classification      Anomaly Monitoring
+                 |                 |
+                 v                 v
+          Model Evaluation    Temporal Event Results
+                 |                 |
+                 +--------+--------+
+                          |
+                          v
+                   FastAPI Backend
+                    REST API Layer
+                          |
+                          v
+                 React + TypeScript
+                    Web Interface
 ```
 
-The FastAPI backend and React frontend run as separate local development processes. The frontend communicates with the backend through the API. The Streamlit dashboard is an additional application entry point.
+The research scripts generate and evaluate experimental outputs separately from the application runtime. The FastAPI backend exposes selected application functionality and saved research information through REST endpoints.
 
-## Technology stack
+The React frontend communicates with the backend through the configured API endpoint.
 
-| Area | Technologies |
+### Backend API
+
+The backend is implemented using FastAPI and provides the following principal API areas:
+
+| API area | Responsibility |
 |---|---|
-| Programming language and analysis | Python |
+| Health | Backend availability and connectivity checks |
+| Datasets | Dataset-related operations and signal access |
+| Anomaly | Implemented anomaly-analysis functionality |
+| Temporal Anomaly | Temporal monitoring and detected-event analysis |
+| Research | Access to selected saved experimental results |
+
+API documentation is available through the automatically generated Swagger UI and ReDoc interfaces.
+
+## 5. Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Programming language | Python |
 | Data processing | NumPy, pandas, SciPy |
 | Machine learning | scikit-learn, XGBoost |
-| Backend | FastAPI, Uvicorn |
-| Frontend | React 19, TypeScript, Vite |
-| Supplementary dashboard | Streamlit |
+| Backend framework | FastAPI |
+| Backend server | Uvicorn |
+| Frontend framework | React 19 |
+| Frontend language | TypeScript |
+| Frontend development environment | Vite |
 | Testing | pytest |
 | Dataset | GPVS-Faults |
+| Version control | Git and GitHub |
 
-The exact Python package versions are specified in `requirements.txt`. Frontend dependency versions are recorded in `frontend/web/package-lock.json`.
+Python dependencies are specified in `requirements.txt`, while frontend dependency versions are recorded in `frontend/web/package-lock.json`.
 
-## Dataset
+## 6. Dataset Description
 
-The project uses the **GPVS-Faults** dataset, which contains PV system recordings covering fault-free and fault scenarios under two operating modes:
+### 6.1 GPVS-Faults Dataset
 
-- **L:** IPPT
-- **M:** MPPT
+SolarIntel-AI uses the GPVS-Faults dataset, available through Mendeley Data.
 
-The recordings are identified from F0 to F7, giving 16 recording files in total (one L and one M recording for each scenario). F0 represents the fault-free scenario; F1–F7 represent fault scenarios.
+**Dataset source:** [GPVS-Faults Dataset – Mendeley Data](https://data.mendeley.com/datasets/n76t439f65/1)
 
-**Dataset source:** [GPVS-Faults — Mendeley Data](https://data.mendeley.com/datasets/n76t439f65/1)  
-**DOI:** `10.17632/n76t439f65.1`  
-**Licence:** CC BY 4.0 (refer to the dataset record for the licence terms).
+**DOI:** `10.17632/n76t439f65.1`
 
-The original recordings are not required to be committed to this Git repository. Download them from the dataset source and place the CSV files in `dataset/raw/` if you intend to reproduce the raw-data workflow. The processed feature file used by the scenario-classification script is `dataset/processed/window_features_unlabeled.csv`.
+**Licence:** CC BY 4.0, subject to the dataset record's attribution requirements.
 
-## Research methodology
+The dataset contains 16 photovoltaic system recordings representing eight operating scenarios under two operating modes.
 
-### 1. Data inspection and feature preparation
+| Recording identifiers | Operating mode | Description |
+|---|---|---|
+| F0L–F7L | L – IPPT | Eight scenarios under IPPT operation |
+| F0M–F7M | M – MPPT | Eight scenarios under MPPT operation |
 
-The PV recordings are inspected as multivariate time-series data. The project uses window-level numerical features derived from electrical signals. The processed scenario-classification dataset contains:
+F0 represents the fault-free scenario, while F1–F7 represent the fault scenarios described in the original dataset documentation.
 
-- 16 source recordings;
-- 2,145 windows;
-- eight scenario labels;
-- 78 numerical feature columns; and
-- operating-mode information.
+### 6.2 Processed Feature Dataset
 
-The processed feature file is used by the scenario-classification experiment. It is distinct from the raw recordings and from any separately generated labelled feature dataset.
+The processed feature dataset used by the scenario-classification experiment is:
 
-### 2. Supervised scenario classification
+`dataset/processed/window_features_unlabeled.csv`
 
-Three baseline models are evaluated:
+Its recorded structure includes:
 
-- Random Forest;
-- XGBoost; and
-- Support Vector Machine (SVM).
+- 16 source recordings.
+- 2,145 feature windows.
+- Eight recording-scenario labels.
+- 78 numerical feature columns.
+- Operating-mode information.
 
-The evaluation uses **Leave-One-Recording-Out** validation. In each fold, one complete source recording is held out, so overlapping windows from the same recording are not randomly distributed between training and test sets. Performance is assessed using accuracy, balanced accuracy, macro-F1, and recording-level accuracy.
+The processed dataset is used directly by the scenario-classification experiment. It should be distinguished from the original raw recordings and from other separately generated or labelled feature datasets.
 
-### 3. Temporal statistical monitoring
+### 6.3 Raw Dataset Availability
 
-A separate temporal workflow analyses each recording for persistent deviations from a calibrated baseline. The workflow groups detected behaviour into PV-side, DC-link, and grid-side categories. Its purpose is within-recording monitoring and event identification.
+The original GPVS-Faults recordings are not included in this repository because of their large file sizes.
 
-The current temporal workflow is experimental. Its execution and detected events are summarized in saved result files; they are not a supervised benchmark against a complete set of independently confirmed fault-onset labels.
+To obtain the original data, download it from:
 
-## Experimental results
+[Download GPVS-Faults from Mendeley Data](https://data.mendeley.com/datasets/n76t439f65/1)
 
-The recorded window-level classification results are:
+If reproducing the raw-data processing workflow, place the downloaded CSV recordings under:
 
-| Model | Accuracy | Balanced accuracy | Macro-F1 |
+`dataset/raw/`
+
+The processed feature dataset used by the supplied scenario-classification script is provided separately under `dataset/processed/`.
+
+## 7. Research Methodology
+
+### 7.1 Electrical Data Inspection and Feature Preparation
+
+The research workflow begins with inspection of multivariate PV electrical recordings, including electrical signal characteristics, timestamps and scenario metadata.
+
+The feature-based classification dataset contains numerical features extracted from segmented recording windows.
+
+The resulting feature representation provides the input for the supervised scenario-classification experiments.
+
+### 7.2 Supervised Scenario Classification
+
+Three machine-learning algorithms are evaluated:
+
+1. Random Forest
+2. XGBoost
+3. Support Vector Machine (SVM)
+
+The objective is to investigate whether window-level electrical characteristics can distinguish between the eight recording scenarios.
+
+#### Validation Strategy
+
+The evaluation uses **Leave-One-Recording-Out (LORO) validation**, holding out one complete source recording per fold.
+
+This approach avoids randomly distributing windows from the same recording across training and testing sets, providing a more appropriate assessment of generalization across the available recordings.
+
+The evaluation uses:
+
+- Accuracy.
+- Balanced accuracy.
+- Macro-F1 score.
+- Recording-level accuracy based on majority voting across windows.
+
+Sixteen recording-wise folds are used in the experiment.
+
+### 7.3 Temporal Statistical Anomaly Monitoring
+
+A separate temporal monitoring workflow investigates persistent deviations from calibrated baseline electrical behaviour within individual recordings.
+
+The workflow analyses electrical signal behaviour over time and groups detected events into the following subsystem categories:
+
+- PV Side.
+- DC Link.
+- Grid Side.
+
+This workflow is intended to identify and summarize persistent deviations within individual recordings.
+
+The current implementation is experimental. Its execution and detected events are summarized using saved result files. It has not been established as a supervised detector benchmark against a complete set of independently confirmed fault-onset labels.
+
+### 7.4 Separation of Research Tasks
+
+An important methodological distinction is maintained between the two research workflows:
+
+| Research task | Evaluation focus |
+|---|---|
+| Scenario classification | Recognition of recording scenarios using window-level features |
+| Temporal anomaly monitoring | Identification of persistent deviations within individual recordings |
+
+The classification metrics do not evaluate the temporal detector. Similarly, temporal events are not automatically treated as confirmed fault classifications or verified physical fault locations.
+
+## 8. Experimental Results
+
+### 8.1 Scenario-Classification Performance
+
+The supervised classification experiments were conducted using 2,145 feature windows, 78 numerical features, eight scenario labels and 16 Leave-One-Recording-Out folds.
+
+The recorded window-level performance is summarized below.
+
+| Model | Accuracy | Balanced Accuracy | Macro-F1 |
 |---|---:|---:|---:|
 | Random Forest | 0.1296 | 0.1217 | 0.1123 |
 | XGBoost | 0.0629 | 0.0612 | 0.0490 |
 | SVM | 0.1198 | 0.1128 | 0.1291 |
 
-Under the selected eight-scenario, leave-one-recording-out evaluation, none of the three models demonstrated consistent discrimination across all scenarios. These results are therefore reported as preliminary baseline findings rather than evidence of a reliable general-purpose classifier.
+#### Interpretation
 
-There are only two independent recordings per scenario in the dataset. This limits the amount of independent evidence available for assessing generalization. The results should be interpreted in the context of this dataset and validation design.
+Under the selected eight-scenario, recording-wise evaluation protocol, none of the three evaluated models demonstrated consistent discrimination across all recording scenarios.
 
-The temporal monitoring workflow is a separate experiment and is not represented by the classification metrics in the table.
+The results indicate that the current feature and label configuration does not provide sufficiently reliable performance for general-purpose eight-class scenario recognition.
 
-## Application interface
+These findings are reported as preliminary baseline results rather than evidence of a successful or production-ready fault classifier.
 
-The SolarIntel web interface provides pages for interacting with the platform and viewing available analysis information.
+### 8.2 Experimental Limitations
 
-### Settings page
+Several factors should be considered when interpreting the classification results:
 
-The Settings page displays the current local development connection configuration:
+- The dataset contains only two independent recordings per scenario.
+- The available number of independent recordings limits the strength of generalization evidence.
+- Window-level samples from the same recording may share recording-specific characteristics.
+- The current feature representation and scenario-label configuration require further investigation.
 
-- **Backend API URL:** `http://127.0.0.1:8000/api/v1`
-- **Frontend development server:** `http://localhost:5173`
-- **Backend connectivity:** health-endpoint connection status.
+### 8.3 Temporal Monitoring Results
 
-The page also indicates that authentication, production deployment, database configuration, and hardware telemetry settings have not yet been implemented. These are not currently presented as supported platform capabilities.
+The temporal monitoring workflow was executed across the available recordings using the implemented monitoring configuration.
 
-To include a screenshot in the repository, save it as `docs/images/settings-page.png` and keep the following Markdown image reference:
+Detected events and recording-level summaries are retained in the corresponding research-result files.
 
-![SolarIntel Settings Page](docs/images/settings-page.png)
+These outputs document the execution and behaviour of the experimental temporal workflow. They should not be interpreted as a fully validated supervised fault-detection benchmark.
 
-## Repository structure
+## 9. Application Interface
 
-The following is a guide to the main project directories. The exact contents may evolve as the research implementation develops.
+SolarIntel-AI provides a React-based web interface connected to the FastAPI backend.
+
+The application exposes selected platform functionality and presents information about its local development configuration.
+
+### Settings and Connection Configuration
+
+The Settings page displays the current local development configuration, including:
+
+| Configuration | Local address |
+|---|---|
+| Backend API | `http://127.0.0.1:8000/api/v1` |
+| Frontend development server | `http://localhost:5173` |
+
+The page also provides a backend connectivity indicator based on the health-endpoint check.
+
+The current application is configured for local development. Authentication, production deployment, database configuration and hardware telemetry integration have not yet been implemented.
+
+## 10. Repository Structure
+
+The repository is organized into separate directories for backend services, frontend application code, datasets, research experiments, saved results and tests.
 
 ```text
-Renewable_Energy_AI_Capstone/
+SolarIntel-AI/
+│
 ├── backend/
 │   └── app/
 │       ├── api/
 │       │   └── routes/
 │       ├── core/
-│       └── services/
+│       ├── repositories/
+│       ├── schemas/
+│       ├── services/
+│       ├── __init__.py
+│       └── main.py
+│
 ├── dashboard/
 │   └── app.py
+│
 ├── dataset/
-│   ├── raw/
-│   └── processed/
-├── docs/
-│   └── images/
+│   ├── processed/
+│   │   └── window_features_unlabeled.csv
+│   ├── README
+│   └── raw/                    # Original recordings downloaded separately
+│
 ├── frontend/
 │   └── web/
 │       ├── public/
-│       └── src/
+│       ├── src/
+│       ├── index.html
+│       ├── package.json
+│       ├── package-lock.json
+│       ├── tsconfig.app.json
+│       ├── tsconfig.json
+│       ├── tsconfig.node.json
+│       └── vite.config.ts
+│
 ├── results/
 │   ├── metrics/
-│   └── model_evaluation/
+│   ├── model_evaluation/
+│   └── ...
+│
 ├── src/
 │   ├── preprocessing.py
 │   ├── train_scenario_models.py
+│   ├── compare_operating_modes.py
+│   ├── cross_mode_transfer.py
+│   ├── cross_mode_transfer_no_mode.py
 │   └── ...
+│
 ├── tests/
+│   ├── test_backend_api.py
+│   ├── test_research_api.py
+│   └── test_temporal_anomaly.py
+│
+├── test_preprocessing.py
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-## Requirements
+The structure above describes the principal project components. Additional research scripts and result files are retained in their respective directories.
 
-Install the following before setting up the project:
+## 11. System Requirements
 
-- Python 3.12 (the project environment was developed with Python 3.12.4);
-- Node.js and npm (use a version compatible with the installed Vite and React dependencies);
-- Git; and
-- PowerShell or another terminal.
+The following software is required to set up the project:
 
-## Installation and setup
+- Python 3.12.
+- Node.js and npm.
+- Git.
+- Windows PowerShell or another compatible terminal.
+- A modern web browser.
 
-The commands below use Windows PowerShell.
+The Python development environment used for the project was Python 3.12.4.
 
-### 1. Clone the repository
+## 12. Installation and Setup
+
+The following instructions use Windows PowerShell.
+
+### 12.1 Clone the Repository
 
 ```powershell
 git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd Renewable_Energy_AI_Capstone
 ```
 
-Replace `<YOUR_GITHUB_REPOSITORY_URL>` with the actual repository URL.
+Change into the newly cloned repository directory. Its name will be based on the GitHub repository name.
 
-### 2. Create and activate a Python virtual environment
+### 12.2 Create a Python Virtual Environment
+
+From the repository root:
 
 ```powershell
 py -3.12 -m venv .venv
+```
+
+Activate the environment:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks activation because of the execution policy, use the activation method permitted by your system, or run the environment's Python executable directly.
+If PowerShell blocks activation because of its execution policy, use an activation method permitted by your system or invoke the virtual environment's Python executable directly.
 
-### 3. Install Python dependencies
+### 12.3 Install Python Dependencies
 
 ```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Install frontend dependencies
+### 12.4 Install Frontend Dependencies
+
+Navigate to the frontend application directory:
 
 ```powershell
 cd frontend\web
+```
+
+Install the dependencies:
+
+```powershell
 npm ci
+```
+
+Return to the repository root:
+
+```powershell
 cd ..\..
 ```
 
-`npm ci` installs the dependency versions recorded in `package-lock.json`.
+The `npm ci` command installs the dependency versions recorded in `package-lock.json`.
 
-## Running the application
+## 13. Running the Application
 
-Run the backend and frontend in **separate terminal windows**. Keep both processes running while using the web application.
+The primary SolarIntel-AI web application requires two separate processes:
 
-### 1. Start the backend
+1. FastAPI backend.
+2. React frontend development server.
 
-From the repository root, activate the virtual environment if it is not already active, then run:
+Keep both running while using the application.
+
+### 13.1 Start the Backend
+
+Open PowerShell at the repository root.
+
+Activate the virtual environment if it is not already active:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-uvicorn backend.app.main:app --reload
+```
+
+Start the FastAPI server:
+
+```powershell
+python -m uvicorn backend.app.main:app --reload
 ```
 
 The backend should be available at:
 
-- API base URL: `http://127.0.0.1:8000/api/v1`
-- API documentation (Swagger UI): `http://127.0.0.1:8000/docs`
-- Alternative API documentation (ReDoc): `http://127.0.0.1:8000/redoc`
+**API Base URL:**
 
-The backend initializes its local storage directories when the application starts.
+`http://127.0.0.1:8000/api/v1`
 
-### 2. Start the frontend
+**Swagger API Documentation:**
 
-Open a **second PowerShell window** and change to the repository's frontend directory:
+`http://127.0.0.1:8000/docs`
 
-```powershell
-cd "C:\path\to\Renewable_Energy_AI_Capstone\frontend\web"
-npm run dev
-```
+**ReDoc API Documentation:**
 
-Replace the example path with the actual location of the cloned repository. Alternatively, if the terminal is already at the repository root:
+`http://127.0.0.1:8000/redoc`
+
+The backend initializes its required local storage directories when the application starts.
+
+### 13.2 Start the Frontend
+
+Open a second PowerShell window.
+
+Navigate to the frontend application directory from the repository root:
 
 ```powershell
 cd frontend\web
+```
+
+Start the Vite development server:
+
+```powershell
 npm run dev
 ```
 
-Vite normally serves the frontend at `http://localhost:5173`.
-
-### 3. Open the application
-
-Open the frontend address in a browser:
+Vite normally serves the application at:
 
 `http://localhost:5173`
 
-The Settings page should show the local frontend and backend addresses. Its connectivity indicator depends on the backend health check succeeding. If the backend is not running or cannot be reached, start the backend and check the API URL and browser console.
+### 13.3 Open SolarIntel-AI
 
-### 4. Run the Streamlit dashboard
+Open the following address in your web browser:
 
-The Streamlit dashboard is a separate entry point. From the repository root, with the Python virtual environment active, run:
+`http://localhost:5173`
 
-```powershell
-streamlit run dashboard/app.py
-```
+The frontend communicates with the locally running FastAPI backend.
 
-Use the local URL printed by Streamlit in the terminal to open the dashboard.
+The Settings page displays the configured frontend and backend addresses and reports backend connectivity based on the health-endpoint check.
 
-## Running tests
+If the backend is unavailable, verify that the backend process is running and that the configured API address is accessible.
+
+## 14. Running Tests
+
+The project includes tests for backend API functionality, research-result endpoints, temporal anomaly functionality and preprocessing.
 
 From the repository root, activate the Python virtual environment and run:
 
@@ -337,21 +591,35 @@ From the repository root, activate the Python virtual environment and run:
 python -m pytest -v
 ```
 
-To run a particular test module:
+Individual test modules can also be executed separately:
 
 ```powershell
 python -m pytest tests/test_backend_api.py -v
+```
+
+```powershell
 python -m pytest tests/test_research_api.py -v
+```
+
+```powershell
 python -m pytest tests/test_temporal_anomaly.py -v
 ```
 
-The test suite should be run in the same environment in which the project dependencies are installed.
+```powershell
+python -m pytest test_preprocessing.py -v
+```
 
-## Reproducing the scenario-classification experiment
+The tests should be executed in an environment where the dependencies specified in `requirements.txt` are installed.
 
-The scenario-classification script reads the processed feature dataset:
+## 15. Reproducing the Scenario-Classification Experiment
 
-`dataset/processed/window_features_unlabeled.csv`
+The scenario-classification experiment uses the processed feature dataset:
+
+```text
+dataset/processed/window_features_unlabeled.csv
+```
+
+Ensure that this file is available before executing the experiment.
 
 From the repository root, run:
 
@@ -359,31 +627,84 @@ From the repository root, run:
 python src/train_scenario_models.py
 ```
 
-The script performs recording-wise evaluation and writes model comparison and per-model evaluation outputs to its configured results directory. It creates the output directory when needed. The source feature dataset is not intended to be modified by this experiment.
+The script performs recording-wise model evaluation for Random Forest, XGBoost and SVM.
 
-Ensure that the processed feature file is present before running the script. The raw dataset download alone does not automatically create this processed file.
+It generates model comparison and per-model evaluation outputs in its configured results directory.
 
-## Runtime data and research result files
+The experiment is designed to use the supplied processed feature dataset without modifying the source dataset.
 
-The backend creates local runtime storage directories under `storage/` for uploaded and processed application data. These are runtime files and should not be treated as source code.
+**Note:** Downloading the original raw GPVS-Faults dataset does not automatically generate this processed feature file. The processed dataset is supplied separately in this repository.
 
-The research API also reads saved experiment outputs from the project `results/` directory. In particular, the research-results endpoints depend on the expected model-evaluation and temporal-validation result files being present at the paths configured by the backend. If these files are omitted from a repository checkout, the corresponding research-results endpoints may not return their expected summaries until the results are regenerated or restored.
+## 16. Research Outputs and Runtime Data
 
-Do not commit private uploads, credentials, virtual environments, dependency caches, or temporary runtime data.
+### 16.1 Saved Research Results
 
-## Limitations and future work
+The `results/` directory contains saved experimental outputs and supporting research artefacts.
 
-- The scenario-classification results are weak under the current validation protocol and should not be presented as a reliable eight-class fault classifier.
+These include model-evaluation results, temporal-monitoring summaries and other research analysis outputs.
+
+The research API reads selected saved experiment results from configured paths under the `results/` directory.
+
+In particular, the research-results endpoints depend on the expected model-evaluation and temporal-validation files being present. If these files are removed or relocated, the corresponding API endpoints may not return their expected summaries until the files are restored or the backend configuration is updated.
+
+### 16.2 Runtime Storage
+
+The backend creates local runtime directories under `storage/` for application-related uploads, metadata and processed data.
+
+These directories are used during application execution and should be distinguished from the version-controlled research datasets and experiment outputs.
+
+### 16.3 Repository Exclusions
+
+The `.gitignore` file excludes local development environments, generated frontend dependencies, Python caches, temporary files and selected runtime data.
+
+The original raw GPVS-Faults recordings are distributed separately through Mendeley Data because of their size.
+
+## 17. Limitations and Future Work
+
+SolarIntel-AI is an ongoing research-oriented prototype. The current implementation and experiments have several limitations.
+
+### Research Limitations
+
+- The evaluated scenario-classification models did not demonstrate reliable discrimination across all eight scenarios under the selected validation protocol.
 - Only two independent recordings are available per scenario, limiting the strength of generalization claims.
-- The temporal monitoring workflow is experimental and has not been established as a supervised detector benchmarked against a complete set of confirmed onset labels.
-- Authentication, production deployment, database configuration, and hardware telemetry integration are not currently implemented.
-- Further work can investigate improved feature representations, additional independent recordings, stronger validation evidence, temporal detector calibration, and systematic validation against independently reviewed event-onset annotations.
+- The current feature representation and label configuration require further investigation.
+- The temporal monitoring workflow remains experimental and has not been established through a complete supervised benchmark against independently confirmed fault-onset labels.
+- Subsystem-oriented event analysis should not be interpreted as independently verified physical fault localization.
 
-## Dataset attribution
+### Application Limitations
 
-The GPVS-Faults dataset is provided through Mendeley Data:
+- The application is currently configured for local development.
+- Authentication and user-management functionality have not been implemented.
+- Production deployment configuration has not been established.
+- Database integration has not been implemented.
+- Hardware telemetry integration is not currently available.
 
-- [GPVS-Faults dataset](https://data.mendeley.com/datasets/n76t439f65/1)
-- DOI: `10.17632/n76t439f65.1`
+### Future Research Directions
 
-Please consult the dataset record and comply with its CC BY 4.0 licence and attribution requirements when redistributing or using the original data.
+Potential extensions include:
+
+- Investigating improved electrical feature representations.
+- Evaluating additional independent PV recordings.
+- Exploring alternative machine-learning and temporal modelling approaches.
+- Improving temporal anomaly calibration and event evaluation.
+- Conducting systematic validation against independently reviewed fault-onset annotations.
+- Strengthening subsystem-level fault localization through additional independent evidence.
+- Extending the application architecture for deployment and integration with additional data sources.
+
+## 18. Dataset Attribution
+
+This project uses the GPVS-Faults dataset distributed through Mendeley Data.
+
+**Dataset:** [GPVS-Faults](https://data.mendeley.com/datasets/n76t439f65/1)
+
+**DOI:** `10.17632/n76t439f65.1`
+
+**Licence:** CC BY 4.0.
+
+The original dataset authors should be appropriately credited when the dataset or derived materials are used or redistributed. Please consult the original dataset record for its complete attribution and licensing requirements.
+
+---
+
+**SolarIntel-AI**
+
+*AI-Powered Solar PV Intelligence, Monitoring, Anomaly Detection, Fault Classification & Subsystem-Level Localization*
