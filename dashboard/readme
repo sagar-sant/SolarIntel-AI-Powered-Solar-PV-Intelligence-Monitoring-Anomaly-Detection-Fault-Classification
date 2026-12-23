@@ -1,0 +1,5 @@
+**Note:** The primary SolarIntel-AI application uses a React frontend and FastAPI backend. The `dashboard/` directory is retained as an additional 
+project component for reference and evaluation; it is not required to run the primary web application.
+
+├── dashboard/              # Additional dashboard implementation
+│   └── app.py
