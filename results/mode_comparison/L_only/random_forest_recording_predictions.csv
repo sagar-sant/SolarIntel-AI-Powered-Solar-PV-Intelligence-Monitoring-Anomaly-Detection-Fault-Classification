@@ -1,0 +1,9 @@
+experiment,model,source_file,actual_scenario,predicted_scenario,correct
+L_only,Random Forest,F0L.csv,F0,F5,False
+L_only,Random Forest,F1L.csv,F1,F3,False
+L_only,Random Forest,F2L.csv,F2,F3,False
+L_only,Random Forest,F3L.csv,F3,F5,False
+L_only,Random Forest,F4L.csv,F4,F0,False
+L_only,Random Forest,F5L.csv,F5,F6,False
+L_only,Random Forest,F6L.csv,F6,F5,False
+L_only,Random Forest,F7L.csv,F7,F3,False
