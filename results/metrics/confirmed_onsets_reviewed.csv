@@ -1,0 +1,15 @@
+file,confirmed_onset_s,evidence_signals,confidence,review_notes
+F1L.csv,8.665,Vdc; Iabc; ia; ib; ic,Medium,User-approved visual and raw-signal review. Gradual multi-signal transition; earliest deviation precedes the pronounced change. Timestamp provisional at 5 ms inspection resolution.
+F1M.csv,8.465,Ipv; Vpv; Vdc; ia; ib; ic; Iabc,High,"User-approved visual and raw-signal review. Abrupt, sustained multi-signal transition. Timestamp provisional at 5 ms inspection resolution; physical cause not independently established."
+F2L.csv,,,,
+F2M.csv,,,,
+F3L.csv,,,,
+F3M.csv,,,,
+F4L.csv,,,,
+F4M.csv,,,,
+F5L.csv,,,,
+F5M.csv,,,,
+F6L.csv,,,,
+F6M.csv,,,,
+F7L.csv,,,,
+F7M.csv,,,,
