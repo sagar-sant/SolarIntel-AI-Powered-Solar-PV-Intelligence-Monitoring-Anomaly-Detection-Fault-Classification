@@ -374,60 +374,117 @@ The page also provides a backend connectivity indicator based on the health-endp
 
 The current application is configured for local development. Authentication, production deployment, database configuration and hardware telemetry integration have not yet been implemented.
 
-
 ## Application Interface Screenshots
 
-SolarIntel-AI features an interactive web interface designed to support photovoltaic dataset management, electrical signal analysis, temporal anomaly monitoring, subsystem-level fault investigation, and machine-learning model evaluation.
+SolarIntel-AI features an interactive web interface for photovoltaic dataset management, electrical signal analysis, temporal anomaly monitoring, subsystem-level fault investigation, and machine-learning model evaluation.
 
-The following screenshots demonstrate the implemented application modules and their interfaces.
+The following screenshots illustrate the implemented application modules.
 
 ### 1. System Overview
-The system overview interface provides a central view of the SolarIntel-AI platform and its monitoring and research capabilities.
-![SolarIntel-AI System Overview](docs/Images/System_Overview.png)
+
+The system overview provides a central view of the SolarIntel-AI platform and its monitoring capabilities.
+
+<p align="center">
+  <img src="docs/Images/System_Overview.png" alt="SolarIntel-AI System Overview" width="90%">
+</p>
 
 ### 2. Dataset Management
+
 The dataset management module provides an interface for uploading and inspecting photovoltaic recording datasets.
-![Dataset Management](docs/Images/Dataset_Management.png)
+
+<p align="center">
+  <img src="docs/Images/Dataset_Management.png" alt="Dataset Management Interface" width="90%">
+</p>
 
 ### 3. Electrical Signal Analysis
+
 The signal analysis module supports the inspection and visualisation of electrical measurements and time-series behaviour.
+
 **Signal Analysis – Interface 1**
-![Signal Analysis 1](docs/Images/Signal_Analysis1/Signal_Analysis1-1.png)
+
+<p align="center">
+  <img src="docs/Images/Signal_Analysis1/Signal_Analysis1-1.png" alt="Signal Analysis Interface 1" width="90%">
+</p>
+
 **Signal Analysis – Interface 2**
-![Signal Analysis 2](docs/Images/Signal_Analysis2/Signal_Analysis2-1.png)
+
+<p align="center">
+  <img src="docs/Images/Signal_Analysis2/Signal_Analysis2-1.png" alt="Signal Analysis Interface 2" width="90%">
+</p>
 
 ### 4. Fault Detection and Temporal Monitoring
+
 The temporal monitoring module analyses electrical behaviour to identify persistent deviations from calibrated operating baselines and presents detected events for further investigation.
-![Fault Detection – Overview](docs/Images/Fault_Detection/Fault_Detection-1.png)
-![Fault Detection – Analysis](docs/Images/Fault_Detection/Fault_Detection-2.png)
-![Fault Detection – Additional View](docs/Images/Fault_Detection/Fault_Detection-3.png)
+
+<p align="center">
+  <img src="docs/Images/Fault_Detection/Fault_Detection-1.png" alt="Fault Detection Overview" width="90%">
+</p>
+
+<p align="center">
+  <img src="docs/Images/Fault_Detection/Fault_Detection-2.png" alt="Fault Detection Analysis" width="90%">
+</p>
+
+<p align="center">
+  <img src="docs/Images/Fault_Detection/Fault_Detection-3.png" alt="Additional Fault Detection View" width="90%">
+</p>
 
 ### 5. Subsystem-Level Fault Localization
-The subsystem analysis interface presents evidence associated with detected deviations across the PV Side, DC Link, and Grid Side.
-![Fault Localization – Overview](docs/Images/Fault_Localization/Fault_Localization-1.png)
-![Fault Localization – Detailed Analysis](docs/Images/Fault_Localization/Fault_Localization-2.png)
 
-### 6. Model Evaluation
+The subsystem analysis interface presents evidence associated with detected deviations across the PV Side, DC Link, and Grid Side.
+
+<p align="center">
+  <img src="docs/Images/Fault_Localization/Fault_Localization-1.png" alt="Fault Localization Overview" width="90%">
+</p>
+
+<p align="center">
+  <img src="docs/Images/Fault_Localization/Fault_Localization-2.png" alt="Detailed Fault Localization Analysis" width="90%">
+</p>
+
+### 6. Machine Learning Model Evaluation
+
 The model evaluation interface presents the experimental assessment of Random Forest, XGBoost, and Support Vector Machine (SVM) using Leave-One-Recording-Out validation.
-![Model Evaluation – Overview](docs/Images/Model_Evaluation/Model_Evaluation-1.png)
-![Model Evaluation – Results](docs/Images/Model_Evaluation/Model_Evaluation-2.png)
+
+<p align="center">
+  <img src="docs/Images/Model_Evaluation/Model_Evaluation-1.png" alt="Model Evaluation Overview" width="90%">
+</p>
+
+<p align="center">
+  <img src="docs/Images/Model_Evaluation/Model_Evaluation-2.png" alt="Model Evaluation Results" width="90%">
+</p>
 
 #### Confusion Matrices
+
 The following matrices illustrate the window-level prediction distributions across the eight recording scenarios for the evaluated classification models.
+
 **Random Forest**
-![Random Forest Confusion Matrix](docs/Images/Random_Forest_ConfusionMatrix.png)
+
+<p align="center">
+  <img src="docs/Images/Random_Forest_ConfusionMatrix.png" alt="Random Forest Confusion Matrix" width="85%">
+</p>
 
 **XGBoost**
-![XGBoost Confusion Matrix](docs/Images/XGBoost_ConfusionMatrix.png)
+
+<p align="center">
+  <img src="docs/Images/XGBoost_ConfusionMatrix.png" alt="XGBoost Confusion Matrix" width="85%">
+</p>
 
 **Support Vector Machine (SVM)**
-![SVM Confusion Matrix](docs/Images/SVM_ConfusionMatrix.png)
+
+<p align="center">
+  <img src="docs/Images/SVM_ConfusionMatrix.png" alt="SVM Confusion Matrix" width="85%">
+</p>
 
 ### 7. Reports and Analytics
 
 The reports and analytics interface provides access to analytical summaries and research-related information generated by the platform.
-![Reports and Analytics – Overview](docs/Images/ReportsAnalytics/ReportsAnalytics-1.png)
-![Reports and Analytics – Detailed View](docs/Images/ReportsAnalytics/ReportsAnalytics-2.png)
+
+<p align="center">
+  <img src="docs/Images/ReportsAnalytics/ReportsAnalytics-1.png" alt="Reports and Analytics Overview" width="90%">
+</p>
+
+<p align="center">
+  <img src="docs/Images/ReportsAnalytics/ReportsAnalytics-2.png" alt="Reports and Analytics Detailed View" width="90%">
+</p>
 
 ## 10. Repository Structure
 
