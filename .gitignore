@@ -1,0 +1,48 @@
+# ==========================================
+# SolarIntel-AI - Git Ignore Configuration
+# ==========================================
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend dependencies and generated builds
+node_modules/
+dist/
+build/
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime storage
+storage/uploads/
+storage/processed/
+storage/metadata/
+
+# Temporary files and logs
+*.log
+*.tmp
+
+# Backup files
+*.bak
+*.backup
+*.before_*
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
