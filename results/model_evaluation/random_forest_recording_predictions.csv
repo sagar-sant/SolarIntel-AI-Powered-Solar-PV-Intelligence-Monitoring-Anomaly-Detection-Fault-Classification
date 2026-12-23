@@ -1,0 +1,17 @@
+model,source_file,actual_scenario,predicted_scenario,correct
+Random Forest,F0L.csv,F0,F5,False
+Random Forest,F0M.csv,F0,F3,False
+Random Forest,F1L.csv,F1,F3,False
+Random Forest,F1M.csv,F1,F2,False
+Random Forest,F2L.csv,F2,F3,False
+Random Forest,F2M.csv,F2,F5,False
+Random Forest,F3L.csv,F3,F5,False
+Random Forest,F3M.csv,F3,F1,False
+Random Forest,F4L.csv,F4,F4,True
+Random Forest,F4M.csv,F4,F1,False
+Random Forest,F5L.csv,F5,F5,True
+Random Forest,F5M.csv,F5,F5,True
+Random Forest,F6L.csv,F6,F5,False
+Random Forest,F6M.csv,F6,F7,False
+Random Forest,F7L.csv,F7,F3,False
+Random Forest,F7M.csv,F7,F5,False

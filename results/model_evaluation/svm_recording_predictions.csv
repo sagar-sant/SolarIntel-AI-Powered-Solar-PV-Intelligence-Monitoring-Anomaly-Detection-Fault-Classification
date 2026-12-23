@@ -1,0 +1,17 @@
+model,source_file,actual_scenario,predicted_scenario,correct
+SVM,F0L.csv,F0,F3,False
+SVM,F0M.csv,F0,F1,False
+SVM,F1L.csv,F1,F3,False
+SVM,F1M.csv,F1,F3,False
+SVM,F2L.csv,F2,F3,False
+SVM,F2M.csv,F2,F3,False
+SVM,F3L.csv,F3,F1,False
+SVM,F3M.csv,F3,F1,False
+SVM,F4L.csv,F4,F4,True
+SVM,F4M.csv,F4,F3,False
+SVM,F5L.csv,F5,F5,True
+SVM,F5M.csv,F5,F5,True
+SVM,F6L.csv,F6,F7,False
+SVM,F6M.csv,F6,F7,False
+SVM,F7L.csv,F7,F6,False
+SVM,F7M.csv,F7,F6,False
