@@ -570,10 +570,10 @@ The following instructions use Windows PowerShell.
 ### 12.1 Clone the Repository
 
 ```powershell
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-```
+git clone https://github.com/sagar-sant/SolarIntel-AI-Powered-Solar-PV-Intelligence-Monitoring-Anomaly-Detection-Fault-Classification.git
 
-Change into the newly cloned repository directory. Its name will be based on the GitHub repository name.
+cd SolarIntel-AI-Powered-Solar-PV-Intelligence-Monitoring-Anomaly-Detection-Fault-Classification
+```
 
 ### 12.2 Create a Python Virtual Environment
 
@@ -681,7 +681,15 @@ Vite normally serves the application at:
 
 `http://localhost:5173`
 
-### 13.3 Open SolarIntel-AI
+### 13.3 Build the Frontend for Production
+
+To verify that the frontend can be compiled into a production-ready build, run the following command from the `frontend\web` directory:
+
+```powershell
+npm run build
+```
+
+### 13.4 Open SolarIntel-AI
 
 Open the following address in your web browser:
 
