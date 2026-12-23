@@ -708,3 +708,15 @@ The original dataset authors should be appropriately credited when the dataset o
 **SolarIntel-AI**
 
 *AI-Powered Solar PV Intelligence, Monitoring, Anomaly Detection, Fault Classification & Subsystem-Level Localization*
+
+
+---
+
+# Author
+
+**Sagar Sant**
+
+BSc. (Hons.) Data Science & Artificial Intelligence  
+Indian Institute of Technology Guwahati
+
+---
